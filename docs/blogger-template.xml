@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html b:version="2" class="v2" mobile="false" expr:dir="data:blog.languageDirection" xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr">
+<head>
+  <b:include data="blog" name="all-head-content"/>
+  <title><data:blog.pageTitle/></title>
+  <meta name="description" content="My Solar Services - Solar installation, electrical repair, electronics repair and home automation services."/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b2a63'/%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='%23FFD700' stroke-width='2'/%3E%3Cg stroke='%23FFD700' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M32 8v6M32 50v6M8 32h6M50 32h6M14.7 14.7l4.2 4.2M45.1 45.1l4.2 4.2M14.7 49.3l4.2-4.2M45.1 18.9l4.2-4.2'/%3E%3C/g%3E%3Cpath d='M35 16 22 34h8l-3 14 16-20h-9l3-12Z' fill='%23FFD700'/%3E%3C/svg%3E"/>
+  <script async="async" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4153652839999077" crossorigin="anonymous"></script>
+  <b:skin><![CDATA[
+    html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: #fff; overflow-x: hidden; }
+    .blog-shell { width: 100%; margin: 0; padding: 0; }
+    .blog-header { display: none; }
+    .post { background: #fff; border-radius: 12px; padding: 24px; margin: 0 0 20px; box-shadow: 0 8px 24px rgba(11, 42, 99, .1); }
+    .post-title { margin: 0 0 12px; color: #0b2a63; }
+    .post-body { line-height: 1.7; color: #1f2937; }
+    .solar-site { width: 100%; margin: 0; padding: 0; }
+    .solar-site iframe { display: block; width: 100%; height: 1400px; min-height: 100vh; border: 0; overflow: hidden; }
+  ]]></b:skin>
+</head>
+<body>
+  <div class="blog-shell">
+    <header class="blog-header">
+      <h1>My Solar Services</h1>
+      <p>Solar installation, electrical repair and electronics services.</p>
+    </header>
+    <div class="solar-site">
+      <iframe id="solar-frame" src="https://my-solar-services.vercel.app/" title="My Solar Services" scrolling="no"></iframe>
+    </div>
+    <b:section id="main" class="main" maxwidgets="1" showaddelement="no">
+      <b:widget id="Blog1" type="Blog" title="Blog Posts" locked="true" version="2"/>
+    </b:section>
+  </div>
+  <script>
+    window.addEventListener('message', function (event) {
+      if (event.origin === 'https://my-solar-services.vercel.app' &amp;&amp; event.data.type === 'solar-height') {
+        document.getElementById('solar-frame').style.height = event.data.height + 'px';
+      }
+    });
+  </script>
+</body>
+</html>

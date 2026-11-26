@@ -4,7 +4,10 @@
   "private": true,
   "description": "Solar services frontend and enquiry backend",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "test": "node --test tests/*.test.js",
+    "deploy": "vercel --prod"
   },
   "engines": {
     "node": ">=18"
