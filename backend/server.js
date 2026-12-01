@@ -78,6 +78,31 @@ function serveFile(response, filePath) {
 }
 
 function renderBlogPage(post = null) {
+    const blogCss = `
+    :root { color-scheme: light; --ink: #19352a; --muted: #52675b; --green: #176b45; --green-dark: #105536; --soft: #edf5e8; --canvas: #f6f8f3; --line: #dce6da; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: "Noto Sans Devanagari", "Space Grotesk", system-ui, -apple-system, sans-serif; background: var(--canvas); color: var(--ink); margin: 0; font-size: 16px; line-height: 1.6; }
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 18px 14px 48px; }
+    .back-link { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; margin-bottom: 16px; border: 1px solid #cfe0ce; border-radius: 999px; background: #fff; color: var(--green-dark); text-decoration: none; font-size: 14px; font-weight: 700; }
+    h1 { margin: 0 0 18px; font-size: clamp(24px, 6.5vw, 40px); line-height: 1.2; letter-spacing: -0.03em; }
+    .blog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .blog-card, .article { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 16px; box-shadow: 0 8px 22px rgba(25, 53, 42, .06); }
+    .blog-meta, .meta { color: var(--green); font-size: 13px; font-weight: 750; margin-bottom: 8px; }
+    h2 { margin: 0 0 10px; font-size: clamp(19px, 4.8vw, 24px); line-height: 1.3; }
+    h2 a { color: var(--ink); text-decoration: none; }
+    h2 a:hover { color: var(--green); }
+    p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; line-height: 1.7; }
+    .blog-link, .cta a { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 11px 18px; border-radius: 12px; background: var(--green); color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 750; }
+    .cta { margin-top: 22px; display: grid; gap: 10px; }
+    .cta a.cta-secondary { background: var(--soft); color: var(--green-dark); border: 1px solid #cfe0ce; }
+    @media (min-width: 640px) {
+      .wrap { padding: 32px 24px 64px; }
+      .blog-card, .article { padding: 26px 24px; }
+      .blog-link { width: auto; }
+      .cta { display: flex; flex-wrap: wrap; }
+      .cta a { width: auto; min-width: 190px; }
+    }`;
+
     const posts = blogPosts.map(item => `
         <article class="blog-card">
             <div class="blog-meta">${item.category} • ${item.date}</div>
@@ -93,20 +118,9 @@ function renderBlogPage(post = null) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176b45" />
   <title>Solar Tips Blog | My Solar Services</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f4f7fb; color: #183155; margin: 0; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
-    h1 { margin: 0 0 24px; font-size: 42px; }
-    .blog-grid { display: grid; gap: 20px; }
-    .blog-card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 10px 28px rgba(20, 41, 78, .08); }
-    .blog-meta { color: #4b6a93; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
-    h2 { margin: 0 0 12px; font-size: 28px; }
-    h2 a { color: #12376f; text-decoration: none; }
-    p { margin: 0 0 16px; color: #374c6a; line-height: 1.7; }
-    .blog-link { display: inline-block; background: #ffb703; color: #142b52; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
-    .back-link { display: inline-block; margin-bottom: 20px; color: #12376f; text-decoration: none; font-weight: 700; }
-  </style>
+  <style>${blogCss}</style>
 </head>
 <body>
   <div class="wrap">
@@ -124,18 +138,9 @@ function renderBlogPage(post = null) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176b45" />
   <title>${post.title} | My Solar Services</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f4f7fb; color: #183155; margin: 0; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px 80px; }
-    .back-link { display: inline-block; margin-bottom: 20px; color: #12376f; text-decoration: none; font-weight: 700; }
-    .article { background: #fff; border-radius: 16px; padding: 28px 28px 24px; box-shadow: 0 12px 32px rgba(20, 41, 78, .08); }
-    .meta { color: #4b6a93; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-    h1 { margin: 0 0 18px; font-size: 40px; line-height: 1.15; }
-    p { color: #374c6a; line-height: 1.8; font-size: 17px; }
-    .cta { margin-top: 24px; }
-    .cta a { display: inline-block; background: #12376f; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 700; }
-  </style>
+  <style>${blogCss}</style>
 </head>
 <body>
   <div class="wrap">
@@ -144,7 +149,10 @@ function renderBlogPage(post = null) {
       <div class="meta">${post.category} • ${post.date}</div>
       <h1>${post.title}</h1>
       ${sections}
-      <div class="cta"><a href="/">Book a service</a></div>
+      <div class="cta">
+        <a href="/enquiry.html">Book a service</a>
+        <a class="cta-secondary" href="/">Back to home</a>
+      </div>
     </article>
   </div>
 </body>

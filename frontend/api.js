@@ -6,6 +6,7 @@ window.SolarApi = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'same-origin',
+            keepalive: true,
             body: JSON.stringify(enquiry)
         });
         if (!response.ok) {
