@@ -56,6 +56,26 @@ test('all frontend pages are compact, valid, and configured for mobile-first lay
   }
 });
 
+test('all frontend pages link to the electrician and jobs WhatsApp group', () => {
+  for (const file of pages) {
+    const html = fs.readFileSync(path.join(frontendDir, file), 'utf8');
+    const groupHref = 'href="https://chat.whatsapp.com/KWFigSh4HVp0xQiSTqfZXT?s=sh&amp;p=a&amp;iam=2"';
+    const groupHrefPattern = groupHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const groupLink = /<a\b[^>]*href="https:\/\/chat\.whatsapp\.com\/KWFigSh4HVp0xQiSTqfZXT\?s=sh&amp;p=a&amp;iam=2"[^>]*>/g;
+    const links = html.match(groupLink) || [];
+
+    assert.equal(links.length, 3, `${file} should show the group link in both menus and the footer`);
+    for (const link of links) {
+      assert.match(link, /target="_blank"/, `${file} should open the invite in a new tab`);
+      assert.match(link, /rel="noopener noreferrer"/, `${file} should protect new-tab links`);
+    }
+
+    assert.match(html, new RegExp(`<nav class="header-nav"[\\s\\S]*?${groupHrefPattern}[^>]*>Electrician Jobs Group<\\/a>[\\s\\S]*?<\\/nav>`), `${file} missing header group link`);
+    assert.match(html, new RegExp(`<nav class="slide-nav"[\\s\\S]*?${groupHrefPattern}[^>]*>[\\s\\S]*?Join Electrician \\/ Job WhatsApp Group[\\s\\S]*?<\\/a>[\\s\\S]*?<\\/nav>`), `${file} missing mobile menu group link`);
+    assert.match(html, new RegExp(`<div class="footer-col footer-col-useful">[\\s\\S]*?${groupHrefPattern}[^>]*>[\\s\\S]*?Electrician \\/ Job WhatsApp Group[\\s\\S]*?<\\/a>`), `${file} missing footer group link`);
+  }
+});
+
 test('site-polish.css uses mobile-first progressive min-width breakpoints', () => {
   const css = fs.readFileSync(path.join(frontendDir, 'site-polish.css'), 'utf8');
   assert.match(css, /@media\s*\(min-width:\s*400px\)/);
