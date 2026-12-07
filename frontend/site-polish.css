@@ -8,11 +8,11 @@
     --polish-whatsapp: #1e874b;
     --polish-gold: #f4cc58;
     --polish-gold-ink: #1f3322;
-    --polish-soft: rgba(237, 245, 232, 0.86);
-    --polish-tint: rgba(244, 248, 241, 0.78);
-    --polish-surface: rgba(255, 255, 255, 0.78);
-    --polish-canvas: #eff8f7;
-    --polish-line: rgba(177, 210, 205, 0.72);
+    --polish-soft: #edf5e8;
+    --polish-tint: #f4f8f1;
+    --polish-surface: #ffffff;
+    --polish-canvas: #f6f8f3;
+    --polish-line: #dce6da;
     --polish-shadow: 0 12px 30px rgba(27, 67, 46, 0.08);
     --polish-shadow-sm: 0 6px 18px rgba(25, 53, 42, 0.055);
 }
@@ -32,25 +32,14 @@ html {
 }
 
 body {
-    position: relative;
-    isolation: isolate;
     margin: 0;
     padding: 0 0 calc(84px + env(safe-area-inset-bottom));
-    background: transparent;
+    background: var(--polish-canvas);
     color: var(--polish-ink);
     font-family: "Noto Sans Devanagari", "Space Grotesk", system-ui, -apple-system, sans-serif;
     font-size: 16px;
     line-height: 1.55;
     overflow-x: clip;
-}
-
-body::before {
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    background: url("energy-liquid-bg.svg") center / cover no-repeat;
-    content: "";
-    pointer-events: none;
 }
 
 .page-glow-layer {
@@ -136,7 +125,7 @@ summary:focus-visible {
     padding: 9px 10px;
     border: 1px solid var(--polish-line);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.97);
     color: var(--polish-ink);
     box-shadow: 0 8px 24px rgba(25, 53, 42, 0.09);
     backdrop-filter: blur(12px);
@@ -544,7 +533,7 @@ summary:focus-visible {
     padding: 20px 16px;
     border: 1px solid #dce8d5;
     border-radius: 20px;
-    background: linear-gradient(120deg, rgba(220, 241, 236, 0.82) 0%, rgba(248, 252, 251, 0.76) 66%, rgba(225, 243, 238, 0.82) 100%);
+    background: linear-gradient(120deg, #eaf3e1 0%, #f8faf5 66%, #edf5e9 100%);
     color: var(--polish-ink);
     text-align: left;
     box-shadow: var(--polish-shadow);
@@ -647,7 +636,7 @@ summary:focus-visible {
     border-radius: 22px;
     background:
         radial-gradient(ellipse at 8% 100%, rgba(58, 131, 88, 0.24), transparent 46%),
-        linear-gradient(125deg, rgba(16, 39, 29, 0.94) 0%, rgba(23, 60, 42, 0.9) 54%, rgba(16, 37, 28, 0.94) 100%);
+        linear-gradient(125deg, #10271d 0%, #173c2a 54%, #10251c 100%);
     box-shadow: 0 18px 44px rgba(25, 53, 42, 0.16);
     overflow: hidden;
 }
@@ -1123,7 +1112,7 @@ summary:focus-visible {
     padding: 20px 15px;
     border: 1px solid var(--polish-line);
     border-radius: 20px;
-    background: linear-gradient(145deg, rgba(232, 244, 238, 0.78) 0%, rgba(251, 253, 252, 0.72) 65%, rgba(232, 244, 239, 0.78) 100%);
+    background: linear-gradient(145deg, #f0f6eb 0%, #fbfcf9 65%, #f5f8f1 100%);
     box-shadow: var(--polish-shadow-sm);
 }
 
@@ -1294,7 +1283,7 @@ summary:focus-visible {
     min-height: 132px;
     padding: 16px;
     border-radius: 18px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 248, 243, 0.74) 100%);
+    background: linear-gradient(145deg, #fff 0%, #f7faf4 100%);
     text-align: left;
     text-decoration: none;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -2143,7 +2132,7 @@ summary:focus-visible {
     padding: 24px 16px;
     border: 1px solid #dce8d5;
     border-radius: 22px;
-    background: linear-gradient(125deg, rgba(231, 244, 236, 0.82) 0%, rgba(248, 252, 250, 0.76) 100%);
+    background: linear-gradient(125deg, #edf5e8 0%, #f8faf5 100%);
     color: var(--polish-ink);
     text-align: center;
     box-shadow: var(--polish-shadow-sm);
@@ -2234,7 +2223,7 @@ summary:focus-visible {
     padding: 8px;
     border: 1px solid var(--polish-line);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(12px);
     box-shadow: 0 10px 30px rgba(25, 53, 42, 0.16);
 }
@@ -2292,7 +2281,7 @@ footer.site-footer {
     width: 100%;
     margin: 26px 0 0;
     padding: 26px 16px 20px;
-    background: rgba(24, 59, 43, 0.92);
+    background: #183b2b;
     color: #edf5e8;
     text-align: left;
 }
@@ -2741,7 +2730,7 @@ footer.site-footer .footer-back-top svg {
         overflow: hidden;
         padding: 2px 10px;
         border-radius: 7px;
-        background: rgba(243, 247, 239, 0.84);
+        background: #f3f7ef;
         color: #426450;
         font-size: 11px;
         font-weight: 700;
