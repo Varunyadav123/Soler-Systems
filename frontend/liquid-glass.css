@@ -1,0 +1,692 @@
+/* Liquid glass theme overlay. Loads after site-polish.css.
+   Glass surfaces are 30% transparent (alpha 0.7). */
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0);
+    --glass-bg-hover: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --glass-shadow: 0 12px 40px rgba(0, 20, 10, 0.22);
+    --glass-inset: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.2);
+    --glass-blur: blur(16px) saturate(170%);
+    --glass-ink: #ffffff;
+    --glass-ink-soft: rgba(255, 255, 255, 0.92);
+    --glass-accent: #d6ff9a;
+}
+
+html,
+body {
+    background-color: #0b2a1c !important;
+}
+
+body {
+    color: #ffffff;
+    background-image:
+        linear-gradient(180deg, rgba(4, 38, 26, 0.35) 0%, rgba(4, 38, 26, 0.55) 100%),
+        url("images/solar-bg.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* ===== Every glass surface: 30% transparent white ===== */
+.site-header,
+.hero-section,
+.hero-visual,
+.stats-strip,
+.trust-badges,
+.solar-benefits,
+.site-footer,
+.mobile-contact-bar,
+.slide-menu,
+.header-action,
+.hero-button-secondary,
+.solar-benefit-card,
+.stat-item,
+[class*="card"],
+[class*="panel"],
+[class*="glass"] {
+    background: var(--glass-bg) !important;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow), var(--glass-inset) !important;
+    color: var(--glass-ink);
+}
+
+.site-main > section:not(.hero-section):not(.stats-strip):not(.trust-badges):not(.solar-benefits) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.site-header,
+.hero-section,
+.hero-visual,
+.stats-strip,
+.trust-badges,
+.solar-benefits,
+.site-footer {
+    border-radius: 28px;
+}
+
+.solar-benefit-card,
+.stat-item,
+[class*="card"] {
+    border-radius: 24px;
+}
+
+.solar-benefit-card:hover,
+.stat-item:hover,
+[class*="card"]:hover {
+    background: var(--glass-bg-hover) !important;
+}
+
+/* ===== Header ===== */
+.site-header {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    padding: 10px 16px;
+}
+
+
+.site-header .brand-name,
+.site-header .brand-sub,
+.site-header .header-nav a,
+.site-header .header-action,
+.site-header .header-action span {
+    color: var(--glass-ink) !important;
+}
+
+.site-header .brand-sub {
+    color: var(--glass-ink-soft) !important;
+}
+
+.site-header .brand-mark {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.site-header .header-nav a {
+    background: transparent !important;
+    border-radius: 999px;
+}
+
+.site-header .header-nav a:hover,
+.site-header .header-nav a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.site-header .header-action {
+    border-radius: 999px;
+}
+
+
+/* ===== Text visibility ===== */
+.hero-section h1,
+.hero-section h2,
+.hero-section h3,
+.hero-section p,
+.hero-section span,
+.hero-section li,
+.hero-section a:not(.hero-button-primary),
+.site-main h2,
+.site-main h3,
+.site-main p,
+.site-main li {
+    color: var(--glass-ink);
+    text-shadow: none;
+}
+
+.hero-section .hero-eyebrow,
+.hero-section .hero-title span,
+.hero-section .slide-title-en,
+.site-main .section-kicker {
+    color: var(--glass-accent) !important;
+}
+
+.hero-section .hero-description,
+.site-main .hero-description {
+    color: var(--glass-ink-soft) !important;
+}
+
+/* Text directly on the photo (outside glass) stays white with a soft shadow */
+.site-main > section > h2,
+.site-main > section > p {
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Buttons */
+.hero-button-primary,
+.btn,
+.header-call,
+.header-whatsapp,
+.header-hiring {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.hero-button-secondary,
+.header-action {
+    color: var(--glass-ink) !important;
+}
+
+/* Icon tiles */
+.solar-benefit-icon,
+.solar-benefit-card .icon,
+.trust-badges .icon,
+.stat-item .icon {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--glass-accent) !important;
+}
+
+.stat-item .num,
+.stat-item strong,
+.stat-item .value {
+    color: var(--glass-accent) !important;
+}
+
+.site-footer,
+.site-footer * {
+    color: var(--glass-ink);
+}
+
+.site-footer a {
+    color: var(--glass-accent) !important;
+}
+
+/* Card text: always dark, readable on 70% white glass */
+.solar-benefit-card *,
+.stat-item *,
+.trust-badges *,
+[class*="card"] * {
+    color: var(--glass-ink);
+}
+.solar-benefit-card *:not(svg):not(path),
+.trust-badges * {
+    text-shadow: none;
+}
+.hero-section .hero-eyebrow,
+.hero-section .hero-title span {
+    color: #d6ff9a !important;
+    text-shadow: none;
+}
+.hero-section .hero-title span {
+    background: none;
+    -webkit-text-fill-color: #d6ff9a;
+}
+
+/* Small Hindi/English sublines and muted labels: full-strength colour */
+.hero-section [class*="hi"],
+.hero-section [class*="sub"],
+.hero-section small,
+.hero-trust,
+.hero-trust *,
+.solar-benefit-card small,
+.solar-benefit-card [class*="sub"],
+.trust-badges small,
+.trust-badges [class*="sub"],
+.stat-item [class*="label"],
+.stat-item small {
+    color: var(--glass-ink-soft) !important;
+    opacity: 1 !important;
+}
+
+/* Carousel panel (dark photo slide): keep its text white and readable */
+.hero-section .slide-content,
+.hero-section .slide-content * {
+    color: #ffffff !important;
+}
+.hero-section .slide-content .slide-title-en,
+.hero-section .slide-content .slide-title-hi {
+    color: #ffffff !important;
+}
+
+/* Any remaining hero text outside the carousel */
+.hero-section p,
+.hero-section span:not(.slide-title-en):not(.slide-title-hi),
+.hero-section div:not(.slide-content):not(.slide-overlay):not(.slide-bg) {
+    color: var(--glass-ink-soft) !important;
+}
+.hero-section .hero-eyebrow,
+.hero-section .hero-title span {
+    color: #d6ff9a !important;
+}
+.hero-section .slide-content,
+.hero-section .slide-content * {
+    color: #ffffff !important;
+}
+
+/* Fully transparent glass: white text with soft shadow for legibility on the photo */
+.site-main *,
+.site-header *,
+.site-footer * {
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+.site-main > section > h2,
+.site-main > section > p {
+    color: #ffffff;
+}
+.solar-benefit-icon,
+.solar-benefit-card .icon,
+.trust-badges .icon,
+.stat-item .icon {
+    background: transparent !important;
+}
+
+/* ===== Minimal layout: remove non-essential boxes, keep text ===== */
+.hero-section,
+.stats-strip,
+.trust-badges,
+.trust-badges > *,
+.solar-benefits,
+.solar-benefit-card,
+.stat-item,
+.hero-trust,
+.site-footer,
+.hero-visual {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.solar-benefit-card:hover,
+.stat-item:hover,
+.trust-badges > *:hover {
+    background: transparent !important;
+    transform: none !important;
+}
+
+/* Keep the icon for each item, drop the tile around it */
+.solar-benefit-icon,
+.solar-benefit-card .icon,
+.trust-badges .icon,
+.stat-item .icon {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Keep one thin divider line so the stats still read as a group */
+.stats-strip {
+    border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+}
+
+/* Header stays a square-cornered bar */
+.site-header {
+    border-radius: 0 !important;
+}
+
+/* Hero highlights and bottom trust line: plain text with icons, no boxes */
+.hero-trust,
+.trust-badges {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    justify-content: flex-start;
+}
+.hero-trust span,
+.trust-badges span {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.trust-badges {
+    justify-content: center;
+}
+
+/* Stats: plain numbers and labels, full strength */
+.stat-item,
+.stat-item *,
+.stats-strip * {
+    opacity: 1 !important;
+    color: #ffffff !important;
+}
+.stat-item .num,
+.stat-item strong,
+.stat-item .value,
+.stats-strip [class*="num"] {
+    color: #d6ff9a !important;
+}
+
+/* Header spans the full width of the screen, no side gaps */
+.site-header {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* Header sits flush at the very top, no empty strip above it */
+.site-header {
+    top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Language toggle button in header */
+.lang-toggle {
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.lang-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Scrolling welcome line in the header: fully transparent, no white pill */
+.site-header .header-welcome,
+.site-header .header-welcome *,
+.site-header .header-welcome-track,
+.site-header .header-welcome-track * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+.site-header .header-welcome,
+.site-header .header-welcome *,
+.site-header .header-welcome-track,
+.site-header .header-welcome-track * {
+    color: #ffffff !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6) !important;
+}
+.site-header .header-welcome a {
+    color: #d6ff9a !important;
+}
+
+/* Readability: small kicker labels, header clock, and section eyebrows */
+[class*="kicker"],
+[class*="eyebrow"],
+.site-main [class*="label"]:not(.stat-item *) {
+    color: #d6ff9a !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+.site-header .header-clock,
+.site-header .header-clock *,
+.site-header .header-clock span {
+    color: #ffffff !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.footer-text,
+.site-footer p,
+.site-footer [class*="text"] {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Footer: deep green tinted glass, white text, lime accents */
+.site-footer {
+    background: rgba(4, 38, 26, 0.55) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+    backdrop-filter: blur(16px) saturate(160%) !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.site-footer .footer-col-title,
+.site-footer h2,
+.site-footer h3,
+.site-footer h4 {
+    color: #d6ff9a !important;
+    border-bottom: 1px solid rgba(214, 255, 154, 0.35) !important;
+    letter-spacing: 0.04em;
+}
+.site-footer a,
+.site-footer .footer-list-links a,
+.site-footer li {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+.site-footer a:hover {
+    color: #d6ff9a !important;
+}
+.site-footer .footer-list-links a::before,
+.site-footer li::marker {
+    color: #d6ff9a;
+}
+.site-footer .footer-visitor-stat,
+.site-footer [class*="status"],
+.site-footer [class*="visit"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* Practical benefits block: fully transparent, photo shows through */
+html {
+    background: #04261a !important;
+}
+body {
+    background-attachment: scroll !important;
+    background-size: cover !important;
+    min-height: 100vh;
+}
+.solar-benefits,
+.solar-benefits * {
+    background-color: transparent !important;
+}
+.solar-benefits {
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.solar-benefits-primary,
+.solar-benefits-secondary {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+.solar-benefits-primary:hover,
+.solar-benefits-secondary:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ===== Whole website: same transparent style on every page ===== */
+html {
+    background: #04261a !important;
+}
+body {
+    background-image:
+        linear-gradient(180deg, rgba(4, 38, 26, 0.35) 0%, rgba(4, 38, 26, 0.55) 100%),
+        url("images/solar-bg.png") !important;
+    background-size: cover !important;
+    background-attachment: scroll !important;
+    background-position: center !important;
+    min-height: 100vh;
+}
+
+/* Page heading blocks and section wrappers: transparent */
+[class*="subpage"],
+[class*="page-hero"],
+[class*="page-head"],
+[class*="page-intro"],
+[class*="hero"],
+[class*="banner"],
+[class*="intro"],
+[class*="section"],
+[class*="faq"],
+[class*="form-wrap"],
+[class*="contact-grid"],
+[class*="enquiry"],
+[class*="hiring"],
+main,
+.site-main {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Cards and panels: transparent glass with a thin border */
+[class*="service-card"],
+[class*="service-item"],
+[class*="services-grid"] > *,
+[class*="contact-card"],
+[class*="enquiry-contact-card"],
+[class*="faq-item"],
+details,
+[class*="job-card"],
+[class*="form-card"],
+form {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    color: #ffffff;
+}
+
+/* Icon tiles: transparent, icon stays visible */
+[class*="icon-tile"],
+[class*="service-icon"],
+[class*="icon-box"],
+[class*="icon-wrap"] {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    color: #d6ff9a !important;
+}
+
+/* Buttons: transparent with white border (primary keeps lime text) */
+[class*="btn"],
+[class*="button"],
+a[class*="whatsapp"],
+button[class*="whatsapp"] {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: none !important;
+}
+[class*="btn"]:hover,
+[class*="button"]:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Text on the page stays white and readable on the photo */
+.site-main p,
+.site-main li,
+.site-main h1,
+.site-main h2,
+.site-main h3,
+.site-main label,
+.site-main summary,
+.site-main span {
+    color: #ffffff;
+}
+.site-main h1,
+.site-main h2 {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Page titles and intro lines on subpages: white and readable */
+.subpage-title,
+[class*="subpage"] h1,
+[class*="subpage"] h2,
+[class*="subpage"] p,
+[class*="page-title"],
+[class*="page-lead"],
+[class*="page-intro"] p,
+[class*="title"],
+[class*="lead"] {
+    color: #ffffff !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Contact page: "Our Services" info panel and CTA boxes are transparent */
+.cta-info,
+.cta-info-title,
+.cta-info p,
+.cta-info span,
+.cta-block,
+[class*="cta-"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+.cta-info {
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 20px !important;
+    color: #ffffff !important;
+}
+.cta-info *,
+[class*="cta-"] * {
+    color: #ffffff !important;
+}
+
+/* Body classes like "page-enquiry", "page-faq", "page-hiring" were matching the
+   generic [class*=...] rules above and wiping the photo. Restore it on those pages. */
+body.page-enquiry,
+body.page-faq,
+body.page-hiring,
+body[class] {
+    background-color: transparent !important;
+    background-image:
+        linear-gradient(180deg, rgba(4, 38, 26, 0.35) 0%, rgba(4, 38, 26, 0.55) 100%),
+        url("images/solar-bg.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+}
+
+/* ===== Text clarity across the whole site ===== */
+/* Darker photo scrim so white text stays readable over bright sky areas */
+body,
+body.page-enquiry,
+body.page-faq,
+body.page-hiring,
+body[class] {
+    background-image:
+        linear-gradient(180deg, rgba(4, 38, 26, 0.6) 0%, rgba(4, 38, 26, 0.72) 100%),
+        url("images/solar-bg.png") !important;
+}
+
+/* Strong, soft shadow on every text element so it stands out on any part of the photo */
+body :is(h1, h2, h3, h4, p, span, a, li, label, summary, small, strong, em, td, th, dt, dd, div, button) {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Slightly heavier weight for body copy and small labels */
+body p,
+body li,
+body small,
+body .sub,
+body [class*="label"],
+body [class*="desc"] {
+    font-weight: 500 !important;
+}
+
+/* Lime accent stays bright */
+body [class*="kicker"],
+body [class*="eyebrow"],
+body .hero-eyebrow {
+    color: #e4ffb8 !important;
+}
+.site-header .brand-mark,
+.site-header .brand-mark svg {
+    color: #d6ff9a !important;
+    stroke: #d6ff9a;
+}
