@@ -170,59 +170,6 @@
         });
     }
 
-    // Hero service carousel with touch swipe support
-    const carousel = document.querySelector('.carousel');
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.nav-dot');
-    if (carousel && slides.length) {
-        let currentSlide = 0;
-
-        slides.forEach((slide) => {
-            const content = slide.querySelector('.slide-content');
-            if (!content || content.querySelector('.slide-actions')) return;
-            const actions = document.createElement('div');
-            actions.className = 'slide-actions';
-            actions.innerHTML = '<a class="slide-action" href="enquiry.html"><svg class="icon inline-icon" aria-hidden="true"><use href="#icon-quote"></use></svg>Get a Quote</a>'
-                + '<a class="slide-action slide-action-secondary" href="tel:9628687130"><svg class="icon inline-icon" aria-hidden="true"><use href="#icon-phone"></use></svg>Call Now</a>';
-            content.appendChild(actions);
-        });
-
-        const showSlide = (index) => {
-            slides.forEach(s => s.classList.remove('active'));
-            dots.forEach(d => d.classList.remove('active'));
-            slides[index].classList.add('active');
-            if (dots[index]) dots[index].classList.add('active');
-        };
-
-        const slideChange = (direction) => {
-            currentSlide = (currentSlide + direction + slides.length) % slides.length;
-            showSlide(currentSlide);
-        };
-
-        const goToSlide = (index) => {
-            currentSlide = index;
-            showSlide(currentSlide);
-        };
-
-        window.slideChange = slideChange;
-        window.goToSlide = goToSlide;
-
-        let touchStartX = 0;
-        carousel.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        carousel.addEventListener('touchend', (e) => {
-            const deltaX = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(deltaX) > 40) {
-                slideChange(deltaX < 0 ? 1 : -1);
-            }
-        }, { passive: true });
-
-        window.setInterval(() => {
-            if (document.visibilityState === 'visible') slideChange(1);
-        }, 4500);
-    }
-
     // Solar Size Calculator
     const solarCalculatorForm = document.getElementById('solarCalculatorForm');
     const solarCalculatorResults = document.getElementById('calculatorResults');

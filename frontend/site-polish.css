@@ -1,16 +1,16 @@
 /* Mobile-First Shared Design System for My Solar Services */
 :root {
     color-scheme: light;
-    --polish-ink: #19352a;
-    --polish-muted: #52675b;
+    --polish-ink: #1d3448;
+    --polish-muted: #5b6876;
     --polish-green: #176b45;
-    --polish-green-dark: #105536;
+    --polish-green-dark: #254f70;
     --polish-whatsapp: #1e874b;
     --polish-gold: #f4cc58;
     --polish-gold-ink: #1f3322;
     --polish-soft: #edf5e8;
     --polish-tint: #f4f8f1;
-    --polish-surface: #ffffff;
+    --polish-surface: rgba(255, 255, 255, 0.05);
     --polish-canvas: #f6f8f3;
     --polish-line: #dce6da;
     --polish-shadow: 0 12px 30px rgba(27, 67, 46, 0.08);
@@ -193,7 +193,7 @@ summary:focus-visible {
     align-items: center;
     gap: 5px;
     margin-top: 2px;
-    color: var(--polish-green);
+    color: var(--polish-muted);
     font-size: 10px;
     font-weight: 600;
     line-height: 1.2;
@@ -222,6 +222,33 @@ summary:focus-visible {
     justify-content: flex-end;
     gap: 6px;
     min-width: 0;
+}
+
+.site-header .lang-toggle {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 7px;
+    border: 1px solid var(--polish-line);
+    border-radius: 11px;
+    background: var(--polish-soft);
+    color: var(--polish-green-dark);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.site-header .lang-toggle:hover,
+.site-header .lang-toggle:focus-visible {
+    border-color: var(--polish-green);
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .site-header .header-action {
@@ -320,7 +347,7 @@ summary:focus-visible {
     border: 1px solid #e1ebe0;
     border-radius: 999px;
     background: #f5f9f3;
-    color: #294b36;
+    color: var(--polish-ink);
     font-size: 13px;
     font-weight: 700;
     line-height: 1.2;
@@ -438,7 +465,7 @@ summary:focus-visible {
     padding: 10px 12px;
     border: 1px solid transparent;
     border-radius: 12px;
-    color: #2f4b3b;
+    color: var(--polish-ink);
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
@@ -470,7 +497,7 @@ summary:focus-visible {
 
 .slide-nav a .menu-arrow {
     margin-left: auto;
-    color: #6b8572;
+    color: var(--polish-muted);
     font-size: 18px;
 }
 
@@ -634,15 +661,13 @@ summary:focus-visible {
     padding: 20px 16px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 22px;
-    background:
-        radial-gradient(ellipse at 8% 100%, rgba(58, 131, 88, 0.24), transparent 46%),
-        linear-gradient(125deg, #10271d 0%, #173c2a 54%, #10251c 100%);
-    box-shadow: 0 18px 44px rgba(25, 53, 42, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 18px 44px rgba(25, 53, 42, 0.12);
+    backdrop-filter: blur(12px);
     overflow: hidden;
 }
 
-.hero-copy,
-.hero-visual {
+.hero-copy {
     min-width: 0;
 }
 
@@ -652,7 +677,7 @@ summary:focus-visible {
     align-items: center;
     gap: 6px 8px;
     margin: 0 0 10px;
-    color: #f4cc58;
+    color: #76520a;
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -669,7 +694,7 @@ summary:focus-visible {
 .hero-eyebrow .page-translation {
     flex: 0 0 100%;
     margin: 0;
-    color: #dde9de;
+    color: #e3e7ed;
     font-size: 12px;
     font-weight: 500;
     text-transform: none;
@@ -677,7 +702,7 @@ summary:focus-visible {
 
 .hero-title {
     margin: 0;
-    color: #fff;
+    color: #183044;
     font-size: clamp(32px, 9.5vw, 56px);
     font-weight: 800;
     line-height: 1.04;
@@ -687,7 +712,7 @@ summary:focus-visible {
 
 .hero-title .gradient-word {
     display: inline-block;
-    background: linear-gradient(105deg, #f8d96f 5%, #e8bd45 45%, #9bd4a8 100%);
+    background: linear-gradient(105deg, #8b5e08 5%, #c18b19 55%, #345c78 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -695,7 +720,7 @@ summary:focus-visible {
 
 .hero-hi {
     margin: 10px 0 0;
-    color: #f5f7ed;
+    color: #253e53;
     font-size: clamp(18px, 5vw, 26px);
     font-weight: 700;
     line-height: 1.4;
@@ -703,7 +728,7 @@ summary:focus-visible {
 
 .hero-description {
     margin: 8px 0 0;
-    color: #d6e4d8;
+    color: #344a5d;
     font-size: 14.5px;
     line-height: 1.6;
 }
@@ -740,8 +765,8 @@ summary:focus-visible {
 }
 
 .hero-button-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(24, 48, 68, 0.82);
+    border-color: rgba(24, 48, 68, 0.4);
     color: #fff;
 }
 
@@ -763,10 +788,10 @@ summary:focus-visible {
     gap: 2px 7px;
     min-width: 0;
     padding: 9px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #edf5ee;
+    background: rgba(20, 54, 39, 0.78);
+    color: #f3f1e9;
     font-size: 12px;
     font-weight: 650;
     line-height: 1.3;
@@ -782,255 +807,9 @@ summary:focus-visible {
 .hero-trust .page-translation {
     grid-column: 1 / -1;
     margin: 2px 0 0;
-    color: #cadacb;
+    color: #dce1e8;
     font-size: 11px;
     line-height: 1.25;
-}
-
-/* Visual stage & mobile-friendly service carousel */
-.hero-visual {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    isolation: isolate;
-}
-
-.solar-scene {
-    position: relative;
-    width: 100%;
-    height: 175px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 18px;
-    background:
-        radial-gradient(ellipse at 58% 40%, rgba(107, 184, 128, 0.27), transparent 48%),
-        linear-gradient(145deg, #204332, #11281d 75%);
-}
-
-#solarScene {
-    display: none;
-    width: 100%;
-    height: 100%;
-}
-
-.hero-visual.has-webgl #solarScene {
-    display: block;
-}
-
-.scene-fallback {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-}
-
-.hero-visual.has-webgl .scene-fallback {
-    display: none;
-}
-
-.fallback-sun {
-    position: absolute;
-    top: 12%;
-    right: 12%;
-    width: 58px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at 38% 36%, #fff8cc 0 7%, #ffe14a 25%, #ffad32 58%, rgba(255, 79, 163, 0.08) 72%);
-    box-shadow: 0 0 50px rgba(255, 190, 52, 0.35);
-}
-
-.fallback-panel-array {
-    display: grid;
-    width: min(76%, 320px);
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    transform: perspective(560px) rotateX(56deg) rotateZ(-14deg);
-    filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.45));
-}
-
-.fallback-panel {
-    position: relative;
-    aspect-ratio: 1.18;
-    border: 2px solid rgba(155, 210, 178, 0.72);
-    border-radius: 6px;
-    background:
-        repeating-linear-gradient(90deg, transparent 0 23%, rgba(173, 221, 191, 0.3) 23.5% 24.5%),
-        repeating-linear-gradient(0deg, #102d31 0 29%, rgba(173, 221, 191, 0.5) 29.5% 31%);
-}
-
-.fallback-panel::after {
-    position: absolute;
-    inset: auto 20% -14px;
-    height: 18px;
-    border-left: 2px solid #8bd1ac;
-    border-right: 2px solid #8bd1ac;
-    content: "";
-}
-
-.solar-scene-label {
-    position: absolute;
-    top: 10px;
-    left: 12px;
-    z-index: 4;
-    color: var(--polish-gold);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.hero-sticker {
-    display: none;
-}
-
-.hero-section .carousel {
-    position: relative;
-    width: 100%;
-    height: 156px;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(13, 35, 25, 0.9);
-}
-
-.hero-section .carousel-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.45s ease;
-}
-
-.hero-section .carousel-slide.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.hero-section .slide-bg {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    background: transparent;
-}
-
-.hero-section .slide-overlay {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 14px 14px 18px;
-    background: transparent;
-}
-
-.hero-section .slide-content {
-    max-width: calc(100% - 96px);
-    color: #fff;
-}
-
-.hero-section .slide-icon,
-.hero-section .slide-badge {
-    display: none;
-}
-
-.hero-section .slide-title-hi {
-    margin-bottom: 3px;
-    font-size: 16px;
-    font-weight: 800;
-    line-height: 1.25;
-}
-
-.hero-section .slide-title-en {
-    color: #cbe0cf;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.hero-section .slide-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-}
-
-.hero-section .slide-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 36px;
-    padding: 6px 11px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.hero-section .slide-action-secondary {
-    background: rgba(37, 211, 102, 0.2);
-    border-color: rgba(37, 211, 102, 0.45);
-    color: #d7ffe4;
-}
-
-.hero-section .slide-action .page-translation {
-    display: none;
-}
-
-.hero-section .carousel-buttons {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 6;
-    display: flex;
-    gap: 6px;
-}
-
-.hero-section .carousel-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    cursor: pointer;
-}
-
-.hero-section .carousel-btn svg {
-    width: 18px;
-    height: 18px;
-}
-
-.hero-section .carousel-nav {
-    position: absolute;
-    left: 14px;
-    bottom: 9px;
-    z-index: 6;
-    display: flex;
-    gap: 5px;
-}
-
-.hero-section .nav-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.36);
-    cursor: pointer;
-}
-
-.hero-section .nav-dot.active {
-    width: 18px;
-    border-radius: 99px;
-    background: var(--polish-gold);
 }
 
 /* ===== Stats Strip & Trust Badges ===== */
@@ -1054,7 +833,7 @@ summary:focus-visible {
 }
 
 .stat-item strong {
-    color: var(--polish-green);
+    color: var(--polish-green-dark);
     font-size: 22px;
     font-weight: 800;
     line-height: 1.15;
@@ -1112,7 +891,7 @@ summary:focus-visible {
     padding: 20px 15px;
     border: 1px solid var(--polish-line);
     border-radius: 20px;
-    background: linear-gradient(145deg, #f0f6eb 0%, #fbfcf9 65%, #f5f8f1 100%);
+    background: rgba(255, 255, 255, 0.05);
     box-shadow: var(--polish-shadow-sm);
 }
 
@@ -1125,7 +904,7 @@ summary:focus-visible {
 .solar-benefits-kicker {
     display: inline-block;
     margin-bottom: 8px;
-    color: var(--polish-green);
+    color: var(--polish-green-dark);
     font-size: 11.5px;
     font-weight: 800;
     letter-spacing: 0.1em;
@@ -1283,7 +1062,7 @@ summary:focus-visible {
     min-height: 132px;
     padding: 16px;
     border-radius: 18px;
-    background: linear-gradient(145deg, #fff 0%, #f7faf4 100%);
+    background: rgba(255, 255, 255, 0.05);
     text-align: left;
     text-decoration: none;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1719,7 +1498,7 @@ summary:focus-visible {
     height: 40px;
     border-radius: 12px;
     background: var(--polish-soft);
-    color: var(--polish-green);
+    color: var(--polish-green-dark);
     font-size: 20px;
     font-weight: 800;
 }
@@ -1750,7 +1529,7 @@ summary:focus-visible {
 }
 
 .review-placeholder {
-    color: var(--polish-green);
+    color: var(--polish-green-dark);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -1892,7 +1671,7 @@ summary:focus-visible {
     border-radius: 8px;
     background: #fff;
     border: 1px solid var(--polish-line);
-    color: var(--polish-green);
+    color: var(--polish-green-dark);
     font-size: 18px;
     font-weight: 700;
 }
@@ -2281,9 +2060,10 @@ footer.site-footer {
     width: 100%;
     margin: 26px 0 0;
     padding: 26px 16px 20px;
-    background: #183b2b;
-    color: #edf5e8;
+    background: rgba(24, 59, 43, 0.7);
+    color: #f3f1e9;
     text-align: left;
+    backdrop-filter: blur(12px);
 }
 
 footer.site-footer * {
@@ -2291,7 +2071,7 @@ footer.site-footer * {
 }
 
 footer.site-footer a {
-    color: #d9edc9;
+    color: #f3f1e9;
     text-decoration: none;
 }
 
@@ -2330,13 +2110,13 @@ footer.site-footer .footer-brand svg {
 
 footer.site-footer .footer-tagline {
     margin-bottom: 8px;
-    color: #cfe3cf;
+    color: #e1e5e9;
     font-size: 13px;
     font-weight: 600;
 }
 
 footer.site-footer .footer-text {
-    color: #c2d8c5;
+    color: #d8dde3;
     font-size: 13.5px;
     line-height: 1.6;
 }
@@ -2464,7 +2244,7 @@ footer.site-footer .footer-online-dot.is-live {
 
 footer.site-footer .footer-copyright {
     grid-column: 1;
-    color: #d3e5d6;
+    color: #d8dde3;
     font-size: 12.5px;
     line-height: 1.45;
 }
@@ -2501,8 +2281,20 @@ footer.site-footer .footer-back-top svg {
     line-height: 1.4;
 }
 
+html[data-lang="en"] .page-translation[lang="hi"],
+html[data-lang="en"] .hero-hi,
+html[data-lang="en"] .slide-title-hi,
+html[data-lang="en"] .service-name-hi,
+html[data-lang="en"] .lang-empty {
+    display: none;
+}
+
+html[data-lang="hi"] .page-translation[lang="en"] {
+    display: none;
+}
+
 .hero-section .page-translation {
-    color: #d0e0d3;
+    color: #dce1e8;
 }
 
 .hero-title .page-translation {
@@ -2731,7 +2523,7 @@ footer.site-footer .footer-back-top svg {
         padding: 2px 10px;
         border-radius: 7px;
         background: #f3f7ef;
-        color: #426450;
+        color: var(--polish-ink);
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
@@ -2752,7 +2544,7 @@ footer.site-footer .footer-back-top svg {
     }
 
     .header-welcome a {
-        color: var(--polish-green);
+        color: var(--polish-green-dark);
         font-weight: 800;
     }
 
@@ -2778,7 +2570,7 @@ footer.site-footer .footer-back-top svg {
         border: 0;
         border-radius: 8px;
         background: transparent;
-        color: #385346;
+        color: var(--polish-ink);
         font-size: 11.5px;
     }
 
@@ -2830,10 +2622,7 @@ footer.site-footer .footer-back-top svg {
     }
 
     .hero-section {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-        align-items: center;
-        gap: clamp(20px, 3vw, 40px);
-        min-height: 500px;
+        grid-template-columns: minmax(0, 1fr);
         padding: clamp(28px, 3.6vw, 44px);
         border-radius: 26px;
     }
@@ -2851,30 +2640,6 @@ footer.site-footer .footer-back-top svg {
 
     .hero-button {
         width: auto;
-    }
-
-    .hero-visual {
-        display: block;
-        min-height: 360px;
-        height: 360px;
-    }
-
-    .solar-scene {
-        position: absolute;
-        inset: 0;
-        height: 100%;
-        border-radius: 24px;
-    }
-
-    .hero-section .carousel {
-        position: absolute;
-        right: 16px;
-        bottom: 16px;
-        z-index: 5;
-        width: min(50%, 360px);
-        height: 158px;
-        backdrop-filter: blur(14px);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
     }
 
     .stats-strip {
@@ -3023,5 +2788,33 @@ footer.site-footer .footer-back-top svg {
 
     .header-welcome span[aria-hidden="true"] {
         display: none;
+    }
+}
+
+/* Keep the supplied photo visible behind every page section. */
+html {
+    position: relative;
+    isolation: isolate;
+}
+
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(246, 248, 243, 0.28), rgba(246, 248, 243, 0.4)),
+        url("images/solar-bg.jpg") 62% center / cover no-repeat;
+}
+
+body {
+    position: relative;
+    background: transparent;
+}
+
+@media (min-width: 701px) {
+    html::before {
+        background-position: center 48%;
     }
 }
