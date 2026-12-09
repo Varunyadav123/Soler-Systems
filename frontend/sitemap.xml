@@ -25,11 +25,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://my-solar-services.vercel.app/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
   <url><loc>https://my-solar-services.vercel.app/services.html</loc></url>
   <url><loc>https://my-solar-services.vercel.app/enquiry.html</loc></url>
   <url><loc>https://my-solar-services.vercel.app/contact.html</loc></url>
